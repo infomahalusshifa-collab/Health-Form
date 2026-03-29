@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Screening Form - Mahal.us.shifa</title>
+  <style>
+    body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f9; margin:0; padding:20px;}
+    .form-container {max-width: 760px; margin: auto; background: white; border-radius: 15px; box-shadow: 0 6px 25px rgba(0,0,0,0.12); padding: 40px;}
+    h1 {text-align:center; color:#1a73e8;}
+    .subtitle {text-align:center; color:#555; font-size:18px; margin-bottom:25px;}
+    .form-group {margin-bottom:22px;}
+    label {display:block; margin-bottom:8px; font-weight:600; color:#333;}
+    input[type="text"], input[type="email"], input[type="number"], select {width:100%; padding:12px; border:1px solid #dadce0; border-radius:8px; font-size:16px;}
+    input:focus, select:focus {border-color:#1a73e8; box-shadow:0 0 0 3px rgba(26,115,232,0.2);}
+    .radio-group {display:flex; gap:25px; flex-wrap:wrap;}
+    .radio-option {display:flex; align-items:center; gap:8px;}
+    button {background:#1a73e8; color:white; padding:15px; font-size:17px; border:none; border-radius:8px; width:100%; cursor:pointer;}
+    button:hover {background:#1557b0;}
+    button:disabled {background:#aaa;}
+    .required::after {content:" *"; color:red;}
+    #summary {margin-top:30px; padding:25px; background:#f8f9fa; border-radius:12px; border:2px solid #1a73e8; display:none;}
+    #statusMessage {margin-top:20px; padding:15px; border-radius:8px; text-align:center; font-weight:bold; display:none;}
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h1>Health Screening Form</h1>
+  <p class="subtitle">Mahal.us.shifa, Aljamea tus saifiyah, Surat</p>
+
+  <form id="healthForm">
+
+    <div class="form-group">
+      <label class="required">Full Name</label>
+      <input type="text" id="name" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Email ID</label>
+      <input type="email" id="email" placeholder="example@gmail.com" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">ITS No</label>
+      <input type="text" id="idNo" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Age (years)</label>
+      <input type="number" id="age" min="1" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Sex</label>
+      <select id="sex" required>
+        <option value="">Select</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Weight (kg)</label>
+      <input type="number" id="weight" step="0.1" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Height (cm)</label>
+      <input type="number" id="height" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Waist Circumference (cm)</label>
+      <input type="number" id="waist" step="0.1" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Random Blood Sugar - RBS (mg/dL)</label>
+      <input type="number" id="rbs" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Systolic Blood Pressure (mmHg)</label>
+      <input type="number" id="systolic" min="70" max="250" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Diastolic Blood Pressure (mmHg)</label>
+      <input type="number" id="diastolic" min="40" max="150" required>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Are you diabetic?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="diabetic" value="Yes" required> Yes</label>
+        <label class="radio-option"><input type="radio" name="diabetic" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Do you have Hypertension?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="hypertension" value="Yes" required> Yes</label>
+        <label class="radio-option"><input type="radio" name="hypertension" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="section-title" style="color:#1a73e8; font-size:19px; margin:30px 0 12px;">Family History</div>
+
+    <div class="form-group">
+      <label class="required">Family history of DM?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="familyDM" value="Yes" required> Yes</label>
+        <label class="radio-option"><input type="radio" name="familyDM" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Family history of HT?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="familyHT" value="Yes" required> Yes</label>
+        <label class="radio-option"><input type="radio" name="familyHT" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="required">Family history of CVS/Stroke?</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="familyCVS" value="Yes" required> Yes</label>
+        <label class="radio-option"><input type="radio" name="familyCVS" value="No"> No</label>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit & Send Report to My Email</button>
+  </form>
+
+  <div id="summary">
+    <h2 style="text-align:center; color:#1a73e8;">Your Health Report Preview</h2>
+    <p id="previewContent" style="line-height:1.8; font-size:16px;"></p>
+    
+    <!-- NPCDCS REFERENCE (added back as requested) -->
+    <small style="color:#666; display:block; margin-top:15px;">
+      Reference: National Programme for Prevention and Control of Cancer, Diabetes, Cardiovascular Diseases and Stroke (NPCDCS), Ministry of Health & Family Welfare, Government of India.
+    </small>
+    
+    <!-- IMPORTANT DISCLAIMER (kept exactly as you wanted) -->
+    <div style="margin-top:20px; padding:15px; background:#fff3cd; border:1px solid #ffeeba; border-radius:8px; font-size:14px; color:#856404;">
+      <strong>Important Disclaimer</strong><br>
+      This is a screening tool only — not a validated clinical risk calculator (like the official Framingham or QRISK score).<br>
+      It is intentionally simple so that non-doctors or non-medical professionals can understand it quickly.<br>
+      The final report always says, “Please consult your doctor for personalised medical advice.”
+    </div>
+  </div>
+
+  <div id="statusMessage"></div>
+</div>
+
+<script>
+// ============== CALCULATIONS (unchanged) ==============
+function calculateReport() {
+  const weight = parseFloat(document.getElementById('weight').value);
+  const height = parseFloat(document.getElementById('height').value);
+  const waist = parseFloat(document.getElementById('waist').value);
+  const rbs = parseFloat(document.getElementById('rbs').value);
+  const systolic = parseFloat(document.getElementById('systolic').value);
+  const diastolic = parseFloat(document.getElementById('diastolic').value);
+
+  if (!weight || !height || !waist || !rbs || !systolic || !diastolic) return null;
+
+  const heightM = height / 100;
+  const bmi = parseFloat((weight / (heightM * heightM)).toFixed(2));
+  const whtr = parseFloat((waist / height).toFixed(3));
+
+  let bmiInterp = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal weight" : bmi < 30 ? "Overweight" : "Obese";
+  let whtrInterp = whtr < 0.5 ? "Low risk" : whtr < 0.6 ? "Moderate risk" : "High risk";
+  let rbsInterp = rbs < 140 ? "Normal" : rbs < 200 ? "Abnormal (Prediabetes range)" : "Abnormal (Diabetes likely)";
+  let bpInterp = (systolic < 140 && diastolic < 90) ? "Normal" : "Abnormal (High)";
+
+  let risk = 0;
+  if (bmi >= 30) risk += 35; else if (bmi >= 25) risk += 20;
+  if (whtr >= 0.6) risk += 30; else if (whtr >= 0.5) risk += 15;
+  if (rbs >= 200) risk += 30; else if (rbs >= 140) risk += 15;
+  if (bpInterp === "Abnormal (High)") risk += 25;
+
+  const diabetic = document.querySelector('input[name="diabetic"]:checked')?.value === "Yes" ? 20 : 0;
+  const hypertension = document.querySelector('input[name="hypertension"]:checked')?.value === "Yes" ? 20 : 0;
+  const famDM = document.querySelector('input[name="familyDM"]:checked')?.value === "Yes" ? 8 : 0;
+  const famHT = document.querySelector('input[name="familyHT"]:checked')?.value === "Yes" ? 8 : 0;
+  const famCVS = document.querySelector('input[name="familyCVS"]:checked')?.value === "Yes" ? 8 : 0;
+
+  risk += diabetic + hypertension + famDM + famHT + famCVS;
+  const healthRiskPercent = Math.min(100, Math.max(0, Math.round(risk)));
+
+  let recommendation = "Please consult your doctor for personalised medical advice. ";
+  if (healthRiskPercent < 30) recommendation += "You are currently in a low-risk category.";
+  else if (healthRiskPercent < 60) recommendation += "Moderate health risk detected. Improve diet and exercise.";
+  else recommendation += "High health risk detected. Seek medical consultation at the earliest.";
+
+  return {bmi, whtr, bmiInterpretation:bmiInterp, whtrInterpretation:whtrInterp, rbsInterpretation:rbsInterp, bpInterpretation:bpInterp, healthRiskPercent, recommendation};
+}
+
+// Live Preview
+const form = document.getElementById('healthForm');
+const inputs = form.querySelectorAll('input, select');
+inputs.forEach(input => input.addEventListener('input', () => {
+  const report = calculateReport();
+  if (report) {
+    document.getElementById('summary').style.display = 'block';
+    document.getElementById('previewContent').innerHTML = `
+      <strong>Your BMI is:</strong> ${report.bmi} — ${report.bmiInterpretation}<br>
+      <strong>Your Waist-to-Height Ratio is:</strong> ${report.whtr} — ${report.whtrInterpretation}<br>
+      <strong>Is my blood sugar normal or abnormal?</strong> ${report.rbsInterpretation}<br>
+      <strong>Is my blood pressure normal or abnormal?</strong> ${report.bpInterpretation}<br><br>
+      <strong>Interpretation of My BMI:</strong> ${report.bmiInterpretation}<br>
+      <strong>Interpretation of My height and waist ratio:</strong> ${report.whtrInterpretation}<br>
+      <strong>My health risk is:</strong> <b>${report.healthRiskPercent}%</b><br><br>
+      <strong>What to do in next step:</strong><br>${report.recommendation}
+    `;
+  }
+}));
+
+// Submit (replace the URL below with your actual Web App URL)
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyEEPFlXx5WrGVQV1qmky2KpqXyL_nBcsrY-hCzzu5Cx6xhHkV78KxIEELWMvJXMh4Hdw/exec";
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const submitBtn = document.getElementById('submitBtn');
+  const statusDiv = document.getElementById('statusMessage');
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting and sending email...";
+  statusDiv.style.display = "none";
+
+  const report = calculateReport() || {};
+
+  const formData = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    idNo: document.getElementById('idNo').value.trim(),
+    age: parseInt(document.getElementById('age').value),
+    sex: document.getElementById('sex').value,
+    weight: parseFloat(document.getElementById('weight').value),
+    height: parseFloat(document.getElementById('height').value),
+    waist: parseFloat(document.getElementById('waist').value),
+    rbs: parseFloat(document.getElementById('rbs').value),
+    systolic: parseFloat(document.getElementById('systolic').value),
+    diastolic: parseFloat(document.getElementById('diastolic').value),
+    diabetic: document.querySelector('input[name="diabetic"]:checked')?.value || "",
+    hypertension: document.querySelector('input[name="hypertension"]:checked')?.value || "",
+    familyHistoryDM: document.querySelector('input[name="familyDM"]:checked')?.value || "",
+    familyHistoryHT: document.querySelector('input[name="familyHT"]:checked')?.value || "",
+    familyHistoryCVS: document.querySelector('input[name="familyCVS"]:checked')?.value || "",
+    bmi: report.bmi,
+    whtr: report.whtr,
+    bmiInterpretation: report.bmiInterpretation,
+    whtrInterpretation: report.whtrInterpretation,
+    rbsInterpretation: report.rbsInterpretation,
+    bpInterpretation: report.bpInterpretation,
+    healthRiskPercent: report.healthRiskPercent,
+    recommendation: report.recommendation
+  };
+
+  try {
+    const res = await fetch(WEB_APP_URL, {method:'POST', body:JSON.stringify(formData), headers:{'Content-Type':'application/json'}});
+    const result = await res.json();
+    if (result.status === "success") {
+      statusDiv.style.background = "#d4edda"; statusDiv.style.color = "#155724";
+      statusDiv.innerHTML = `✅ Success!<br>Report saved.<br>Email sent to: <strong>${formData.email}</strong>`;
+      statusDiv.style.display = "block";
+      form.reset(); document.getElementById('summary').style.display = 'none';
+    } else throw new Error(result.message);
+  } catch (err) {
+    statusDiv.style.background = "#f8d7da"; statusDiv.style.color = "#721c24";
+    statusDiv.innerHTML = `❌ Error: ${err.message}`;
+    statusDiv.style.display = "block";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit & Send Report to My Email";
+  }
+});
+</script>
+</body>
+</html>
